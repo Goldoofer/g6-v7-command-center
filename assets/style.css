@@ -25,3 +25,5 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app-shell{min-h
 .modal .list-item{gap:8px}.modal .list-item .grow{min-width:0}
 .modal .modal-actions{position:sticky;bottom:-22px;background:#12140f;padding:12px 0 0}
 @media(max-width:720px){.modal{max-height:88vh}.modal-backdrop{padding:10px}}
+
+.hide-stats .stat-row{display:none!important}
