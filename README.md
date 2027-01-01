@@ -1,4 +1,4 @@
-# G6 V8.1 — Project Overdrive
+# G6 V8.2 — Project Overdrive
 
 A static, GitHub Pages-ready command center with working local productivity, gaming, development, intelligence and customization tools.
 
@@ -29,6 +29,14 @@ A static, GitHub Pages-ready command center with working local productivity, gam
 - Universal search results are clickable and open matching records for editing.
 - Campaigns support live task updates, task removal and campaign deletion.
 - Backup import validates the file before changing workspace data; invalid files leave current data untouched.
+
+## Fisch Masterline
+
+- Dedicated Masterline workspace with the 137-rod Rod Journal checklist and 62 Bestiary place pages, including the user's last recorded regional percentages.
+- Rod ownership is individually checkable and searchable by name, location, and unlock requirement.
+- Each Bestiary place has an editable saved completion percentage; the overall Bestiary percentage is editable to match the in-game All tab.
+- The checklist follows the published Masterline requirements: 100% Bestiary and 100% Rod Journal. Listed exceptions and limited-event rods are excluded.
+- Game data references: Roblox Den's Masterline guide and Fisch Calculator's Bestiary checklist (December 2026 data snapshot); in-game journal remains authoritative after updates.
 
 ## Important limitations
 - User data is stored in the current browser/device. It does not automatically sync to GitHub or other devices.
