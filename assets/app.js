@@ -55,7 +55,25 @@ function importData(){let f=$('#importFile').files[0];if(!f)return toast('Choose
 function resetData(){if(confirm('Reset all G6 data saved in this browser? Export a backup first if needed.')){localStorage.removeItem(STORE);state=structuredClone(starter);render();toast('Workspace reset')}}
 function applyTheme(){let t={gold:['#d8b45e','#f0d58e'],blue:['#69aee8','#b6dcff'],violet:['#a98ae8','#d4c2ff'],green:['#70c69a','#b6f0cf']}[state.theme]||['#d8b45e','#f0d58e'];document.documentElement.style.setProperty('--gold',t[0]);document.documentElement.style.setProperty('--gold2',t[1])}
 function applyPrefs(){document.body.classList.toggle('compact-mode',!!state.preferences.compact);document.body.classList.toggle('hide-stats',!state.preferences.showStats)}
-function wire(){$$('#content [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$$('#content [data-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.tool));$$('#content [data-action]').forEach(b=>b.onclick=()=>act(b.dataset.action,b.dataset.id));$$('#content [data-edit-project]').forEach(b=>b.onclick=()=>editProject(b.dataset.editProject));$$('#content [data-edit-game]').forEach(b=>b.onclick=()=>editGame(b.dataset.editGame));$$('#content [data-campaign]').forEach(b=>b.onclick=()=>manageCampaign(b.dataset.campaign));$$('#content [data-edit-note]').forEach(b=>b.onclick=()=>editNote(b.dataset.editNote));$$('#content [data-launch]').forEach(b=>b.onclick=()=>launchArcade(b.dataset.launch));$$('#content [data-edit-record]').forEach(b=>b.onclick=()=>editRecord(toolKey,b.dataset.editRecord));$$('#content [data-delete-record]').forEach(b=>b.onclick=()=>{let d=toolData(toolKey);d[2]=d[2].filter(x=>x.id!=b.dataset.deleteRecord);save('Record deleted');openTool(toolKey)});if($('#themeSelect'))$('#themeSelect').value=state.theme||'gold'}
+function wire(){if($('#themeSelect'))$('#themeSelect').value=state.theme||'gold'}
+/* V8.1 resilient event delegation: clicks keep working after every screen re-render. */
+if(!window.__g6V8ClicksBound){
+ window.__g6V8ClicksBound=true;
+ document.addEventListener('click',function(e){
+  const b=e.target.closest('#content button, #content [role="button"], #content a[data-go]');
+  if(!b)return;
+  if(b.dataset.go){e.preventDefault();go(b.dataset.go);return}
+  if(b.dataset.tool){e.preventDefault();openTool(b.dataset.tool);return}
+  if(b.dataset.action){e.preventDefault();act(b.dataset.action,b.dataset.id);return}
+  if(b.dataset.editProject){e.preventDefault();editProject(b.dataset.editProject);return}
+  if(b.dataset.editGame){e.preventDefault();editGame(b.dataset.editGame);return}
+  if(b.dataset.campaign){e.preventDefault();manageCampaign(b.dataset.campaign);return}
+  if(b.dataset.editNote){e.preventDefault();editNote(b.dataset.editNote);return}
+  if(b.dataset.launch){e.preventDefault();launchArcade(b.dataset.launch);return}
+  if(b.dataset.editRecord){e.preventDefault();editRecord(toolKey,b.dataset.editRecord);return}
+  if(b.dataset.deleteRecord){e.preventDefault();let d=toolData(toolKey);d[2]=d[2].filter(x=>x.id!=b.dataset.deleteRecord);save('Record deleted');openTool(toolKey);return}
+ });
+}
 function act(a,id){switch(a){case'closeModal':closeModal();break;case'addProject':addProject();break;case'addGame':addGame();break;case'addNote':addNote();break;case'newCampaign':addCampaign();break;case'addArcade':addArcade();break;case'addRecord':addRecord(toolKey);break;case'search':search();break;case'export':exportData();break;case'import':importData();break;case'reset':resetData();break;case'clearActivity':state.activity=[];save('Activity cleared');render();break;case'saveTheme':state.theme=$('#themeSelect').value;applyTheme();save('Theme applied');break;case'saveProfile':state.profile.name=$('#profileName').value.trim()||'Commander';state.profile.subtitle=$('#profileSubtitle').value.trim();save('Profile saved');render();break;case'savePrefs':['showActivity','showStats','compact'].forEach(k=>state.preferences[k]=$('#pref_'+k).checked);save('Preferences saved');applyPrefs();render();break;default:toast('Action unavailable')}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function attr(s){return esc(s)}
 applyTheme();applyPrefs();render();
