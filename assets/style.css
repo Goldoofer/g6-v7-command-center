@@ -27,3 +27,12 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app-shell{min-h
 @media(max-width:720px){.modal{max-height:88vh}.modal-backdrop{padding:10px}}
 
 .hide-stats .stat-row{display:none!important}
+
+/* V8.1 usability and accessibility pass */
+button,a,input,textarea,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.search-result{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:10px;background:#10120f;color:var(--text);margin:6px 0}
+.search-result:hover{border-color:var(--gold);background:#191910}
+.search-result b,.search-result small{display:block}.search-result b{font-size:11px}.search-result small{font:9px 'DM Mono';color:var(--muted);margin-top:4px}
+.search-result strong{color:var(--gold2)}
