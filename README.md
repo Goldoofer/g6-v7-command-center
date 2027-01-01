@@ -1,4 +1,4 @@
-# G6 V8.0 — Project Overdrive
+# G6 V8.1 — Project Overdrive
 
 A static, GitHub Pages-ready command center with working local productivity, gaming, development, intelligence and customization tools.
 
@@ -25,6 +25,10 @@ A static, GitHub Pages-ready command center with working local productivity, gam
 - G6 Arcade URL library with safe new-tab launch
 - JSON backup export and import for all tool data
 - Local browser persistence using `localStorage`
+
+- Universal search results are clickable and open matching records for editing.
+- Campaigns support live task updates, task removal and campaign deletion.
+- Backup import validates the file before changing workspace data; invalid files leave current data untouched.
 
 ## Important limitations
 - User data is stored in the current browser/device. It does not automatically sync to GitHub or other devices.
