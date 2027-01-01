@@ -60,7 +60,7 @@ function wire(){if($('#themeSelect'))$('#themeSelect').value=state.theme||'gold'
 if(!window.__g6V8ClicksBound){
  window.__g6V8ClicksBound=true;
  document.addEventListener('click',function(e){
-  const b=e.target.closest('#content button, #content [role="button"], #content a[data-go]');
+  const b=e.target.closest('#content button, #content [role="button"], #content a[data-go], #modal button[data-search-type]');
   if(!b)return;
   if(b.dataset.go){e.preventDefault();go(b.dataset.go);return}
   if(b.dataset.tool){e.preventDefault();openTool(b.dataset.tool);return}
